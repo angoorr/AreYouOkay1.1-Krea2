@@ -91,6 +91,38 @@ class BrowserDiagnosticsError(AssertionError):
         self.events = events
 
 
+def safe_frontend_exception(description, origin):
+    """Keep a JS exception signature and local bundle frames without user data."""
+    headline = description.splitlines()[0].strip() if description else ""
+    known_names = {
+        "Error", "TypeError", "RangeError", "ReferenceError", "SyntaxError",
+        "DataCloneError", "InvalidStateError", "AbortError",
+    }
+    name = headline.split(":", 1)[0]
+    if name not in known_names:
+        return None
+    frames = []
+    local_frame = re.compile(
+        re.escape(origin) + r"(/assets/[A-Za-z0-9_-]+\.js):(\d+):(\d+)"
+    )
+    for line in description.splitlines()[1:]:
+        match = local_frame.search(line)
+        if not match:
+            continue
+        path, line_no, column = match.groups()
+        frames.append({"path":path, "line":int(line_no), "column":int(column)})
+        if len(frames) == 8:
+            break
+    evidence = {"name":name, "frames":frames}
+    if (name == "TypeError" and "Cannot read properties of null (reading 'map')" in headline
+        and "at collectReservedLinkIds (" in description
+        and any(f["path"].startswith("/assets/litegraph-") for f in frames)):
+        evidence["signature"] = "null floating-link array in LiteGraph"
+    elif name == "DataCloneError":
+        evidence["signature"] = "structured data could not be cloned"
+    return evidence
+
+
 FOLDER_PATHS = "/internal/folder_paths"
 
 
@@ -156,6 +188,19 @@ def inspect(browser, doc, label, evidence_suffix=""):
         folder_paths_rechecked = False
         cdp = session.new_cdp_session(page)
         cdp.send("Network.enable")
+        cdp.send("Runtime.enable")
+        frontend_exceptions = []
+        def console_exception(event):
+            if event.get("type") != "error" or len(frontend_exceptions) >= 8:
+                return
+            for arg in event.get("args", []):
+                if arg.get("subtype") != "error":
+                    continue
+                detail = safe_frontend_exception(arg.get("description", ""), URL)
+                if detail:
+                    frontend_exceptions.append({"stage":stage, **detail})
+                    break
+        cdp.on("Runtime.consoleAPICalled", console_exception)
         cdp.on("Network.webSocketCreated",lambda event:sockets.update({event["requestId"]:event["url"]}))
         def handshake(event):
             socket = urlsplit(sockets.get(event["requestId"],""))
@@ -245,7 +290,12 @@ def inspect(browser, doc, label, evidence_suffix=""):
                 page.wait_for_timeout(50)
             assert not startup_folder_requests, "Startup folder-path lookup did not finish"
             stage=f"{label}: workflow import"
-            assert page.evaluate("async ([doc,name])=>await app.loadGraphData(doc,true,true,name)", [doc,label]) is not False
+            loaded = page.evaluate("async ([doc,name])=>await app.loadGraphData(doc,true,true,name)", [doc,label])
+            if loaded is False:
+                detail = next((item for item in frontend_exceptions if item["stage"] == stage), None)
+                reason = (detail.get("signature", detail["name"]) if detail
+                          else "see captured frontend diagnostics")
+                raise AssertionError(f"ComfyUI refused to load the workflow ({reason})")
             stage=f"{label}: active workflow tab"
             page.wait_for_function("""name => app.canvas.graph===app.rootGraph &&
                 app.extensionManager?.workflow?.activeWorkflow?.path?.includes(name)""",arg=label)
@@ -335,7 +385,7 @@ def inspect(browser, doc, label, evidence_suffix=""):
             return graph
         finally:
             (report/(label+evidence_suffix+"-browser.json")).write_text(json.dumps({"events":errors,"basic_challenges":challenges,"websocket_status":upgrades,
-                "folder_paths_rechecked":folder_paths_rechecked},indent=2))
+                "folder_paths_rechecked":folder_paths_rechecked, "frontend_exceptions":frontend_exceptions},indent=2))
 
 
 def compare(original, current, label):
@@ -409,7 +459,11 @@ def run():
         bundle = Path(frontend.locate_file("comfyui_frontend_package/static/assets"))
         evidence["frontend"] = {"version":frontend.version,"bundles":{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in bundle.glob("index-*.js")}}
         from graph_contract import BUNDLE_SHA256
+        from patch_frontend import BUNDLE as LITEGRAPH_BUNDLE, PATCHED
         assert evidence["frontend"]["bundles"] == {"index-BmHD7cv_.js": BUNDLE_SHA256}, "Frontend bundle changed"
+        litegraph = read(URL+"/assets/"+LITEGRAPH_BUNDLE,auth)
+        assert hashlib.sha256(litegraph).hexdigest() == PATCHED, "Served LiteGraph bundle does not contain the verified repair"
+        evidence["frontend"]["patched_litegraph_sha256"] = PATCHED
         with sync_playwright() as pw:
             browser=pw.chromium.launch(args=["--no-sandbox","--disable-dev-shm-usage"])
             compiled = {}

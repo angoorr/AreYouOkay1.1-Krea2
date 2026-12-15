@@ -75,6 +75,18 @@ class ImportDiagnosticsTests(unittest.TestCase):
         self.browser = object()
         self.workflow = {"nodes": []}
 
+    def test_frontend_exception_signature_excludes_user_data(self):
+        detail = self.pf.safe_frontend_exception(
+            "TypeError: Cannot read properties of null (reading 'map'); private-prompt\n"
+            "    at collectReservedLinkIds (http://127.0.0.1:8188/assets/litegraph-z9lPPcqp.js:9:10)\n"
+            "    at https://other.example/secret",
+            self.pf.URL,
+        )
+        self.assertEqual(detail["signature"], "null floating-link array in LiteGraph")
+        self.assertEqual(detail["frames"], [{"path":"/assets/litegraph-z9lPPcqp.js","line":9,"column":10}])
+        self.assertNotIn("private-prompt", str(detail))
+        self.assertNotIn("other.example", str(detail))
+
     def test_one_fresh_reopen_preserves_attempt_identity(self):
         failure = self.pf.BrowserDiagnosticsError([self.event])
         for label in ("AreYouOkay","AreYouOkayReopened"):

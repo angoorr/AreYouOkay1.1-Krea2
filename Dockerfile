@@ -38,6 +38,7 @@ RUN --mount=type=bind,source=scripts/install_packs.py,target=/tmp/install_packs.
     && SAM2_BUILD_CUDA=0 SAM2_BUILD_ALLOW_ERRORS=0 pip install --no-compile --no-build-isolation -c /tmp/cuda-constraints "sam-2 @ git+https://github.com/facebookresearch/sam2@2b90b9f5ceec907a1c18123530e92e794ad901a4" \
     && pip check \
     && python /tmp/check_pack_runtime.py
+RUN --mount=type=bind,source=scripts/patch_frontend.py,target=/tmp/patch_frontend.py python /tmp/patch_frontend.py
 RUN python3 -m venv /opt/jupyter && /opt/jupyter/bin/pip install --no-compile jupyterlab==4.6.5 jupyter-server==2.21.1 && /opt/jupyter/bin/pip check
 COPY --from=gateway /usr/bin/caddy /usr/local/bin/caddy
 COPY --from=project-files / /
