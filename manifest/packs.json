@@ -1,0 +1,77 @@
+[
+  {
+    "name": "CRT-Nodes",
+    "url": "https://cdn.comfy.org/crt/crt-nodes/2.5.3/node.zip",
+    "repository": "PGCRT/CRT-Nodes",
+    "sha256": "73dafa9b41182a685b50ad0aa159dd0f60cbbc66c3d98e97e84347ace8d47e48",
+    "strip_root": false,
+    "version": "2.5.3",
+    "registry": "crt-nodes"
+  },
+  {
+    "name": "ComfyUI-Image-Saver",
+    "url": "https://cdn.comfy.org/alexopus/comfyui-image-saver/1.19.0/node.zip",
+    "repository": "alexopus/ComfyUI-Image-Saver",
+    "sha256": "576550604feee819d14d466490e95ea85b6c44b2d79034364761c527cfae3114",
+    "strip_root": false,
+    "version": "1.19.0",
+    "registry": "comfyui-image-saver"
+  },
+  {
+    "name": "ComfyUI-Impact-Pack",
+    "url": "https://codeload.github.com/ltdrdata/ComfyUI-Impact-Pack/zip/429d0159ad429e64d2b3916e6e7be9c22d025c3c",
+    "repository": "ltdrdata/ComfyUI-Impact-Pack",
+    "sha256": "017bd1ddb7d17c923a1309ff1251379eaf65b71a9ac8fa91d384bb275bf000ce",
+    "strip_root": true,
+    "commit": "429d0159ad429e64d2b3916e6e7be9c22d025c3c"
+  },
+  {
+    "name": "ComfyUI-Impact-Subpack",
+    "url": "https://codeload.github.com/ltdrdata/ComfyUI-Impact-Subpack/zip/31b729aaa8d5e5c183e2d5b942064a204eec2d34",
+    "repository": "ltdrdata/ComfyUI-Impact-Subpack",
+    "sha256": "2458f87948b47cab3de8633f957aaf7bf8bf99cc503df7d0c4051f1f7f7ebe59",
+    "strip_root": true,
+    "commit": "31b729aaa8d5e5c183e2d5b942064a204eec2d34"
+  },
+  {
+    "name": "ComfyUI-Krea2-Enhancer",
+    "url": "https://codeload.github.com/K3nt3L/ComfyUI-Krea2-Enhancer/zip/20dd940569107dde1deb5a9a796c528ff6e78b6f",
+    "repository": "K3nt3L/ComfyUI-Krea2-Enhancer",
+    "sha256": "2fca03c248896745722f51313dafaefeebd9e66565c00e376d4a705b3b9dc0c4",
+    "strip_root": true,
+    "commit": "20dd940569107dde1deb5a9a796c528ff6e78b6f"
+  },
+  {
+    "name": "RES4LYF",
+    "url": "https://codeload.github.com/ClownsharkBatwing/RES4LYF/zip/119679d8d8d26e6db52757e705488abb6399d7d4",
+    "repository": "ClownsharkBatwing/RES4LYF",
+    "sha256": "60c6baa5553544585c40ecb4104291875b8fc01dd8a389a4db9de8b20c6f598c",
+    "strip_root": true,
+    "commit": "119679d8d8d26e6db52757e705488abb6399d7d4"
+  },
+  {
+    "name": "SesquiLSR",
+    "url": "https://codeload.github.com/LoganBooker/SesquiLSR/zip/821e6db7412089f2a5c0a106c42d3c1a396b9515",
+    "repository": "LoganBooker/SesquiLSR",
+    "sha256": "cd707c6932e616c514f0f2bd9a81f5347b098e2633c9580d9086cf8e6580fa08",
+    "strip_root": true,
+    "commit": "821e6db7412089f2a5c0a106c42d3c1a396b9515"
+  },
+  {
+    "name": "comfyui-inpaint-nodes",
+    "url": "https://cdn.comfy.org/acly/comfyui-inpaint-nodes/1.5.0/node.zip",
+    "repository": "Acly/comfyui-inpaint-nodes",
+    "sha256": "d7b354731a600df8fef319fe5754be22229eaaace30849833355b63875850977",
+    "strip_root": false,
+    "version": "1.5.0",
+    "registry": "comfyui-inpaint-nodes"
+  },
+  {
+    "name": "rgthree-comfy",
+    "url": "https://codeload.github.com/rgthree/rgthree-comfy/zip/d7297b42f0fa78bec1c0411478f887423c249502",
+    "repository": "rgthree/rgthree-comfy",
+    "sha256": "5c2a782da18771c6bddcedfbaaa111daa85b649f903f3d9622db521201d431bb",
+    "strip_root": true,
+    "commit": "d7297b42f0fa78bec1c0411478f887423c249502"
+  }
+]

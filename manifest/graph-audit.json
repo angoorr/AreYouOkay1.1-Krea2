@@ -1,0 +1,9 @@
+{
+  "Original": {
+    "sha256": "0eb2628be55230b8409cccb96bd7a47a7dc2a007128c5a33417f8afb674dbf0c",
+    "root_nodes": 42,
+    "root_links": 56,
+    "subgraphs": 5,
+    "nested_nodes": 55
+  }
+}

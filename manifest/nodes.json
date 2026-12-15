@@ -1,0 +1,875 @@
+[
+  {
+    "scope": "root",
+    "id": 318,
+    "type": "FancyTimerNode",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "CRT-Nodes",
+    "saved_version": "2.5.3"
+  },
+  {
+    "scope": "root",
+    "id": 331,
+    "type": "Image Comparer (rgthree)",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "1.0.2512112053"
+  },
+  {
+    "scope": "root",
+    "id": 333,
+    "type": "EmptyLatentImage",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.25.0"
+  },
+  {
+    "scope": "root",
+    "id": 338,
+    "type": "PreviewImage",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.34.2"
+  },
+  {
+    "scope": "root",
+    "id": 364,
+    "type": "VAELoader",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.25.0"
+  },
+  {
+    "scope": "root",
+    "id": 365,
+    "type": "CLIPLoader",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.25.0"
+  },
+  {
+    "scope": "root",
+    "id": 357,
+    "type": "Fast Groups Muter (rgthree)",
+    "mode": 0,
+    "kind": "frontend",
+    "pack": "rgthree-comfy",
+    "saved_version": null
+  },
+  {
+    "scope": "root",
+    "id": 366,
+    "type": "CRT Post-Process Suite",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "CRT-Nodes",
+    "saved_version": "2.1.7"
+  },
+  {
+    "scope": "root",
+    "id": 349,
+    "type": "cfbf14fc-0669-4336-9a08-c9f3cdf9e5fd",
+    "mode": 0,
+    "kind": "subgraph",
+    "pack": "ComfyUI",
+    "saved_version": "0.44.0"
+  },
+  {
+    "scope": "root",
+    "id": 358,
+    "type": "Power Lora Loader (rgthree)",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "1.0.2608272350"
+  },
+  {
+    "scope": "root",
+    "id": 359,
+    "type": "PrimitiveStringMultiline",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.44.0"
+  },
+  {
+    "scope": "root",
+    "id": 360,
+    "type": "Seed (rgthree)",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "1.0.2512112053"
+  },
+  {
+    "scope": "root",
+    "id": 393,
+    "type": "UNETLoader",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.45.0"
+  },
+  {
+    "scope": "root",
+    "id": 413,
+    "type": "Image Comparer (rgthree)",
+    "mode": 2,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "1.0.2512112053"
+  },
+  {
+    "scope": "root",
+    "id": 414,
+    "type": "ComfyUI-Krea2T-Enhancer",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "ComfyUI-Krea2-Enhancer",
+    "saved_version": "20dd940569107dde1deb5a9a796c528ff6e78b6f"
+  },
+  {
+    "scope": "root",
+    "id": 415,
+    "type": "Image Comparer (rgthree)",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "d7297b42f0fa78bec1c0411478f887423c249502"
+  },
+  {
+    "scope": "root",
+    "id": 427,
+    "type": "a40e9716-9bad-4ac4-b287-1f4dd1f25a7c",
+    "mode": 0,
+    "kind": "subgraph",
+    "pack": "ComfyUI",
+    "saved_version": "0.44.0"
+  },
+  {
+    "scope": "root",
+    "id": 465,
+    "type": "c7b4fb7c-a877-4293-9c81-23dfee4a0e2e",
+    "mode": 2,
+    "kind": "subgraph",
+    "pack": "ComfyUI",
+    "saved_version": "0.43.0"
+  },
+  {
+    "scope": "root",
+    "id": 500,
+    "type": "Image Comparer (rgthree)",
+    "mode": 2,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "1.0.2512112053"
+  },
+  {
+    "scope": "root",
+    "id": 531,
+    "type": "6ab2288a-7207-4531-b3a2-e7c616588508",
+    "mode": 0,
+    "kind": "subgraph",
+    "pack": "ComfyUI",
+    "saved_version": "0.44.0"
+  },
+  {
+    "scope": "root",
+    "id": 533,
+    "type": "4d729e1a-1cd2-4ec0-ab77-27a2baa16c2f",
+    "mode": 2,
+    "kind": "subgraph",
+    "pack": "ComfyUI",
+    "saved_version": "0.44.0"
+  },
+  {
+    "scope": "root",
+    "id": 581,
+    "type": "PreviewBridge",
+    "mode": 2,
+    "kind": "backend",
+    "pack": "ComfyUI-Impact-Pack",
+    "saved_version": "429d0159ad429e64d2b3916e6e7be9c22d025c3c"
+  },
+  {
+    "scope": "root",
+    "id": 607,
+    "type": "Display Any (rgthree)",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "d7297b42f0fa78bec1c0411478f887423c249502"
+  },
+  {
+    "scope": "root",
+    "id": 615,
+    "type": "Any Switch (rgthree)",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "1.0.2608272350"
+  },
+  {
+    "scope": "root",
+    "id": 616,
+    "type": "Any Switch (rgthree)",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "1.0.2608272350"
+  },
+  {
+    "scope": "root",
+    "id": 617,
+    "type": "Any Switch (rgthree)",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "1.0.2608272350"
+  },
+  {
+    "scope": "root",
+    "id": 618,
+    "type": "Any Switch (rgthree)",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "1.0.2608272350"
+  },
+  {
+    "scope": "root",
+    "id": 619,
+    "type": "Any Switch (rgthree)",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "1.0.2608272350"
+  },
+  {
+    "scope": "root",
+    "id": 620,
+    "type": "Any Switch (rgthree)",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "1.0.2608272350"
+  },
+  {
+    "scope": "root",
+    "id": 621,
+    "type": "Context Big (rgthree)",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "d7297b42f0fa78bec1c0411478f887423c249502"
+  },
+  {
+    "scope": "root",
+    "id": 622,
+    "type": "Context Big (rgthree)",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "d7297b42f0fa78bec1c0411478f887423c249502"
+  },
+  {
+    "scope": "root",
+    "id": 636,
+    "type": "SaveImage",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.45.0"
+  },
+  {
+    "scope": "root",
+    "id": 637,
+    "type": "Power Puter (rgthree)",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "d7297b42f0fa78bec1c0411478f887423c249502"
+  },
+  {
+    "scope": "root",
+    "id": 638,
+    "type": "ImpactControlBridge",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "ComfyUI-Impact-Pack",
+    "saved_version": "429d0159ad429e64d2b3916e6e7be9c22d025c3c"
+  },
+  {
+    "scope": "root",
+    "id": 630,
+    "type": "MarkdownNote",
+    "mode": 0,
+    "kind": "frontend",
+    "pack": "ComfyUI",
+    "saved_version": null
+  },
+  {
+    "scope": "root",
+    "id": 646,
+    "type": "MarkdownNote",
+    "mode": 0,
+    "kind": "frontend",
+    "pack": "ComfyUI",
+    "saved_version": null
+  },
+  {
+    "scope": "root",
+    "id": 647,
+    "type": "MarkdownNote",
+    "mode": 0,
+    "kind": "frontend",
+    "pack": "ComfyUI",
+    "saved_version": null
+  },
+  {
+    "scope": "root",
+    "id": 649,
+    "type": "MarkdownNote",
+    "mode": 0,
+    "kind": "frontend",
+    "pack": "ComfyUI",
+    "saved_version": null
+  },
+  {
+    "scope": "root",
+    "id": 650,
+    "type": "MarkdownNote",
+    "mode": 0,
+    "kind": "frontend",
+    "pack": "ComfyUI",
+    "saved_version": null
+  },
+  {
+    "scope": "root",
+    "id": 651,
+    "type": "MarkdownNote",
+    "mode": 0,
+    "kind": "frontend",
+    "pack": "ComfyUI",
+    "saved_version": null
+  },
+  {
+    "scope": "root",
+    "id": 652,
+    "type": "MarkdownNote",
+    "mode": 0,
+    "kind": "frontend",
+    "pack": "ComfyUI",
+    "saved_version": null
+  },
+  {
+    "scope": "root",
+    "id": 653,
+    "type": "MarkdownNote",
+    "mode": 0,
+    "kind": "frontend",
+    "pack": "ComfyUI",
+    "saved_version": null
+  },
+  {
+    "scope": "Two-Pass Generation",
+    "id": 582,
+    "type": "Context Big (rgthree)",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "d7297b42f0fa78bec1c0411478f887423c249502"
+  },
+  {
+    "scope": "Two-Pass Generation",
+    "id": 583,
+    "type": "CLIPTextEncode",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.44.0"
+  },
+  {
+    "scope": "Two-Pass Generation",
+    "id": 584,
+    "type": "ConditioningZeroOut",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.44.0"
+  },
+  {
+    "scope": "Two-Pass Generation",
+    "id": 585,
+    "type": "PrimitiveInt",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.44.0"
+  },
+  {
+    "scope": "Two-Pass Generation",
+    "id": 586,
+    "type": "PrimitiveFloat",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.44.0"
+  },
+  {
+    "scope": "Two-Pass Generation",
+    "id": 587,
+    "type": "PrimitiveFloat",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.44.0"
+  },
+  {
+    "scope": "Two-Pass Generation",
+    "id": 588,
+    "type": "PrimitiveInt",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.44.0"
+  },
+  {
+    "scope": "Two-Pass Generation",
+    "id": 589,
+    "type": "Power Puter (rgthree)",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "d7297b42f0fa78bec1c0411478f887423c249502"
+  },
+  {
+    "scope": "Two-Pass Generation",
+    "id": 590,
+    "type": "EmptyLatentImage",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.44.0"
+  },
+  {
+    "scope": "Two-Pass Generation",
+    "id": 591,
+    "type": "ModelSamplingAuraFlow",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.44.0"
+  },
+  {
+    "scope": "Two-Pass Generation",
+    "id": 592,
+    "type": "BasicScheduler",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.44.0"
+  },
+  {
+    "scope": "Two-Pass Generation",
+    "id": 593,
+    "type": "Power Puter (rgthree)",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "d7297b42f0fa78bec1c0411478f887423c249502"
+  },
+  {
+    "scope": "Two-Pass Generation",
+    "id": 594,
+    "type": "ClownsharKSampler_Beta",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "RES4LYF",
+    "saved_version": "119679d8d8d26e6db52757e705488abb6399d7d4"
+  },
+  {
+    "scope": "Two-Pass Generation",
+    "id": 595,
+    "type": "Power Puter (rgthree)",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "d7297b42f0fa78bec1c0411478f887423c249502"
+  },
+  {
+    "scope": "Two-Pass Generation",
+    "id": 596,
+    "type": "LatentUpscale",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.44.0"
+  },
+  {
+    "scope": "Two-Pass Generation",
+    "id": 597,
+    "type": "ClownsharKSampler_Beta",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "RES4LYF",
+    "saved_version": "119679d8d8d26e6db52757e705488abb6399d7d4"
+  },
+  {
+    "scope": "Two-Pass Generation",
+    "id": 598,
+    "type": "Power Puter (rgthree)",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "d7297b42f0fa78bec1c0411478f887423c249502"
+  },
+  {
+    "scope": "Two-Pass Generation",
+    "id": 600,
+    "type": "VAEDecode",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.44.0"
+  },
+  {
+    "scope": "Two-Pass Generation",
+    "id": 601,
+    "type": "PrimitiveFloat",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.44.0"
+  },
+  {
+    "scope": "Two-Pass Generation",
+    "id": 602,
+    "type": "Power Puter (rgthree)",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "d7297b42f0fa78bec1c0411478f887423c249502"
+  },
+  {
+    "scope": "Two-Pass Generation",
+    "id": 603,
+    "type": "Power Puter (rgthree)",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "d7297b42f0fa78bec1c0411478f887423c249502"
+  },
+  {
+    "scope": "SesquiLSR Upscale",
+    "id": 641,
+    "type": "Context Big (rgthree)",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "d7297b42f0fa78bec1c0411478f887423c249502"
+  },
+  {
+    "scope": "SesquiLSR Upscale",
+    "id": 642,
+    "type": "ModelSamplingAuraFlow",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.45.0"
+  },
+  {
+    "scope": "SesquiLSR Upscale",
+    "id": 643,
+    "type": "SesquiLatentUpscale",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "SesquiLSR",
+    "saved_version": "821e6db7412089f2a5c0a106c42d3c1a396b9515"
+  },
+  {
+    "scope": "SesquiLSR Upscale",
+    "id": 644,
+    "type": "KSampler",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.45.0"
+  },
+  {
+    "scope": "SesquiLSR Upscale",
+    "id": 645,
+    "type": "VAEDecode",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.45.0"
+  },
+  {
+    "scope": "FACE DETAILER",
+    "id": 463,
+    "type": "UltralyticsDetectorProvider",
+    "mode": 2,
+    "kind": "backend",
+    "pack": "ComfyUI-Impact-Subpack",
+    "saved_version": "0.1.2"
+  },
+  {
+    "scope": "FACE DETAILER",
+    "id": 462,
+    "type": "SAMLoader",
+    "mode": 2,
+    "kind": "backend",
+    "pack": "ComfyUI-Impact-Pack",
+    "saved_version": "61bd8397a18e7e7668e6a24e95168967768c2bed"
+  },
+  {
+    "scope": "FACE DETAILER",
+    "id": 378,
+    "type": "ConditioningZeroOut",
+    "mode": 2,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.26.0"
+  },
+  {
+    "scope": "FACE DETAILER",
+    "id": 464,
+    "type": "FaceDetailer",
+    "mode": 2,
+    "kind": "backend",
+    "pack": "ComfyUI-Impact-Pack",
+    "saved_version": "0.1.2"
+  },
+  {
+    "scope": "FACE DETAILER",
+    "id": 377,
+    "type": "CLIPTextEncode",
+    "mode": 2,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.26.0"
+  },
+  {
+    "scope": "FACE DETAILER",
+    "id": 540,
+    "type": "Context Big (rgthree)",
+    "mode": 2,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "d7297b42f0fa78bec1c0411478f887423c249502"
+  },
+  {
+    "scope": "Civitai Metadata + Save",
+    "id": 524,
+    "type": "Image Saver",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "ComfyUI-Image-Saver",
+    "saved_version": "1.19.0"
+  },
+  {
+    "scope": "Civitai Metadata + Save",
+    "id": 523,
+    "type": "GetImageSize",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.26.0"
+  },
+  {
+    "scope": "Civitai Metadata + Save",
+    "id": 522,
+    "type": "Display Any (rgthree)",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "d7297b42f0fa78bec1c0411478f887423c249502"
+  },
+  {
+    "scope": "Civitai Metadata + Save",
+    "id": 521,
+    "type": "Display Any (rgthree)",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "d7297b42f0fa78bec1c0411478f887423c249502"
+  },
+  {
+    "scope": "Civitai Metadata + Save",
+    "id": 516,
+    "type": "Display Any (rgthree)",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "d7297b42f0fa78bec1c0411478f887423c249502"
+  },
+  {
+    "scope": "Civitai Metadata + Save",
+    "id": 518,
+    "type": "RegexExtract",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.19.1"
+  },
+  {
+    "scope": "Civitai Metadata + Save",
+    "id": 527,
+    "type": "Display Any (rgthree)",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "d7297b42f0fa78bec1c0411478f887423c249502"
+  },
+  {
+    "scope": "Civitai Metadata + Save",
+    "id": 517,
+    "type": "Power Puter (rgthree)",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "d7297b42f0fa78bec1c0411478f887423c249502"
+  },
+  {
+    "scope": "Civitai Metadata + Save",
+    "id": 525,
+    "type": "Power Puter (rgthree)",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "d7297b42f0fa78bec1c0411478f887423c249502"
+  },
+  {
+    "scope": "Civitai Metadata + Save",
+    "id": 412,
+    "type": "Power Puter (rgthree)",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "d7297b42f0fa78bec1c0411478f887423c249502"
+  },
+  {
+    "scope": "Civitai Metadata + Save",
+    "id": 519,
+    "type": "Display Any (rgthree)",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "d7297b42f0fa78bec1c0411478f887423c249502"
+  },
+  {
+    "scope": "Civitai Metadata + Save",
+    "id": 640,
+    "type": "Power Puter (rgthree)",
+    "mode": 0,
+    "kind": "backend",
+    "pack": "rgthree-comfy",
+    "saved_version": "d7297b42f0fa78bec1c0411478f887423c249502"
+  },
+  {
+    "scope": "LaMa Object Removal",
+    "id": 490,
+    "type": "INPAINT_ExpandMask",
+    "mode": 2,
+    "kind": "backend",
+    "pack": "comfyui-inpaint-nodes",
+    "saved_version": "0.1.2"
+  },
+  {
+    "scope": "LaMa Object Removal",
+    "id": 491,
+    "type": "INPAINT_ExpandMask",
+    "mode": 2,
+    "kind": "backend",
+    "pack": "comfyui-inpaint-nodes",
+    "saved_version": "0.1.2"
+  },
+  {
+    "scope": "LaMa Object Removal",
+    "id": 492,
+    "type": "INPAINT_MaskBoundingBox",
+    "mode": 2,
+    "kind": "backend",
+    "pack": "comfyui-inpaint-nodes",
+    "saved_version": "0.1.2"
+  },
+  {
+    "scope": "LaMa Object Removal",
+    "id": 493,
+    "type": "ImageCrop",
+    "mode": 2,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.39.0"
+  },
+  {
+    "scope": "LaMa Object Removal",
+    "id": 494,
+    "type": "CropMask",
+    "mode": 2,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.39.0"
+  },
+  {
+    "scope": "LaMa Object Removal",
+    "id": 495,
+    "type": "INPAINT_LoadInpaintModel",
+    "mode": 2,
+    "kind": "backend",
+    "pack": "comfyui-inpaint-nodes",
+    "saved_version": "0.1.2"
+  },
+  {
+    "scope": "LaMa Object Removal",
+    "id": 496,
+    "type": "INPAINT_InpaintWithModel",
+    "mode": 2,
+    "kind": "backend",
+    "pack": "comfyui-inpaint-nodes",
+    "saved_version": "0.1.2"
+  },
+  {
+    "scope": "LaMa Object Removal",
+    "id": 497,
+    "type": "ImageCompositeMasked",
+    "mode": 2,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.39.0"
+  },
+  {
+    "scope": "LaMa Object Removal",
+    "id": 498,
+    "type": "MaskToImage",
+    "mode": 2,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.39.0"
+  },
+  {
+    "scope": "LaMa Object Removal",
+    "id": 499,
+    "type": "PreviewImage",
+    "mode": 2,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.39.0"
+  },
+  {
+    "scope": "LaMa Object Removal",
+    "id": 556,
+    "type": "PreviewImage",
+    "mode": 2,
+    "kind": "backend",
+    "pack": "ComfyUI",
+    "saved_version": "0.44.0"
+  }
+]

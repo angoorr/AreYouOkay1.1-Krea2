@@ -1,0 +1,11 @@
+[
+  {
+    "destination": "custom_nodes/SesquiLSR/models/upscaler_Wan21.safetensors",
+    "source": "https://raw.githubusercontent.com/LoganBooker/SesquiLSR/821e6db7412089f2a5c0a106c42d3c1a396b9515/models/upscaler_Wan21.safetensors",
+    "sha256": "d1b4c2c1d80b2af81e6bbfd38501ffb5adffb9f7c0ed2599555b837d0d2d015a",
+    "bytes": 12373048,
+    "nodes": [
+      643
+    ]
+  }
+]

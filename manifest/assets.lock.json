@@ -1,0 +1,273 @@
+[
+  {
+    "bytes": 13492686496,
+    "sha256": "8e4eeda70dd5037ab1ba2bef6b417f9f901e26093117cf397f741fc1fdaaf3f1",
+    "urls": [
+      "https://huggingface.co/Comfy-Org/Krea-2/resolve/588feaf955b08b9ac4723eeb751752ab045dba71/diffusion_models/krea2_turbo_int8_convrot.safetensors"
+    ],
+    "identity_source": "https://huggingface.co/Comfy-Org/Krea-2/blob/588feaf955b08b9ac4723eeb751752ab045dba71/diffusion_models/krea2_turbo_int8_convrot.safetensors",
+    "range_check": "206 bytes 1-1/13492686496 payload 1",
+    "id": "unet",
+    "destination": "diffusion_models/krea2_turbo_int8_convrot.safetensors",
+    "nodes": [
+      393
+    ]
+  },
+  {
+    "bytes": 205669692,
+    "sha256": "344c77bbcb158f17dd143070d1e789f38a66c04202311ae3a258ef66667a9ea9",
+    "urls": [
+      "https://github.com/Sanster/models/releases/download/add_big_lama/big-lama.pt"
+    ],
+    "identity_source": "https://api.github.com/repos/Sanster/models/releases/tags/add_big_lama",
+    "range_check": "206 bytes 1-1/205669692 payload 1",
+    "id": "lama",
+    "destination": "inpaint/big-lama.pt",
+    "nodes": [
+      495
+    ]
+  },
+  {
+    "id": "lora-3068874",
+    "destination": "loras/Detailer-KREA2.safetensors",
+    "bytes": 11524152,
+    "sha256": "5ec8728156b6c2c21d8d3bcfb6c09e010b9552c68d7b95c47589aa61cc727433",
+    "urls": [
+      "https://civitai.red/api/download/models/3068874?fileId=2947586"
+    ],
+    "identity_source": "https://civitai.red/api/v1/model-versions/3068874",
+    "manual_select": true,
+    "nodes": [
+      358
+    ],
+    "range_check": "206 bytes 1-1/11524152 payload 1"
+  },
+  {
+    "id": "lora-3439425",
+    "destination": "loras/ITAInFLUENCERS_2.safetensors",
+    "bytes": 457112056,
+    "sha256": "afd9dcf47fecbdcef00f5e91b299ae2444e9849551184e3da2ae3d85bf36adee",
+    "urls": [
+      "https://civitai.red/api/download/models/3439425?fileId=3337026"
+    ],
+    "identity_source": "https://civitai.red/api/v1/model-versions/3439425",
+    "primary_token": "CIVITAI_TOKEN",
+    "manual_select": true,
+    "nodes": [
+      358
+    ],
+    "range_check": "HTTP Error 401: Unauthorized"
+  },
+  {
+    "id": "lora-3132956",
+    "destination": "loras/RealismSlider-v1.safetensors",
+    "bytes": 6719408,
+    "sha256": "89744898461de18d91f26c6b368872526df462a74a9243e70253f40a677950b8",
+    "urls": [
+      "https://civitai.red/api/download/models/3132956?fileId=3013604"
+    ],
+    "identity_source": "https://civitai.red/api/v1/model-versions/3132956",
+    "manual_select": true,
+    "nodes": [
+      358
+    ],
+    "range_check": "206 bytes 1-1/6719408 payload 1"
+  },
+  {
+    "id": "lora-3371723",
+    "destination": "loras/RealisticSnapshotKrea2V2.safetensors",
+    "bytes": 1562410304,
+    "sha256": "bc064297da569e9f25fe362d8210b291093fad5fa4f59ea982fa4f7c4151e2bc",
+    "urls": [
+      "https://civitai.red/api/download/models/3371723?fileId=3260432"
+    ],
+    "identity_source": "https://civitai.red/api/v1/model-versions/3371723",
+    "primary_token": "CIVITAI_TOKEN",
+    "manual_select": true,
+    "nodes": [
+      358
+    ],
+    "range_check": "HTTP Error 401: Unauthorized"
+  },
+  {
+    "id": "lora-3470538",
+    "destination": "loras/SeedraAI REAL - Natural Photography V2.safetensors",
+    "bytes": 234680592,
+    "sha256": "f61fa298275bd6ea0742f0b958bc80e88b30bc7a35c3c075dc22eb6f014f1791",
+    "urls": [
+      "https://civitai.red/api/download/models/3470538?fileId=3374662"
+    ],
+    "identity_source": "https://civitai.red/api/v1/model-versions/3470538",
+    "manual_select": true,
+    "nodes": [
+      358
+    ],
+    "range_check": "206 bytes 1-1/234680592 payload 1"
+  },
+  {
+    "id": "lora-3065628",
+    "destination": "loras/SummerVibesHM_krea2_epoch8.safetensors",
+    "bytes": 228587200,
+    "sha256": "c6677a265f3e469a6e1521cf46ae66c9ae3b0f1569dfee13394a22f3cafcf791",
+    "urls": [
+      "https://civitai.red/api/download/models/3065628?fileId=2944265"
+    ],
+    "identity_source": "https://civitai.red/api/v1/model-versions/3065628",
+    "primary_token": "CIVITAI_TOKEN",
+    "manual_select": true,
+    "nodes": [
+      358
+    ],
+    "range_check": "HTTP Error 401: Unauthorized"
+  },
+  {
+    "id": "lora-3431552",
+    "destination": "loras/Verite_realism.safetensors",
+    "bytes": 457111960,
+    "sha256": "e947ebc07ee627796196b6dc551326c387ca81af173a5df72a789f135cd21f0b",
+    "urls": [
+      "https://civitai.red/api/download/models/3431552?fileId=3327545"
+    ],
+    "identity_source": "https://civitai.red/api/v1/model-versions/3431552",
+    "primary_token": "CIVITAI_TOKEN",
+    "manual_select": true,
+    "nodes": [
+      358
+    ],
+    "range_check": "HTTP Error 401: Unauthorized"
+  },
+  {
+    "id": "lora-3371956",
+    "destination": "loras/candid_snap_krea2_v2.safetensors",
+    "bytes": 234702976,
+    "sha256": "cca51103c5183ecf229df990aad7f4031c63990d1a271e5f774bee53c56f172e",
+    "urls": [
+      "https://civitai.red/api/download/models/3371956?fileId=3263556"
+    ],
+    "identity_source": "https://civitai.red/api/v1/model-versions/3371956",
+    "primary_token": "CIVITAI_TOKEN",
+    "manual_select": true,
+    "nodes": [
+      358
+    ],
+    "range_check": "HTTP Error 401: Unauthorized"
+  },
+  {
+    "id": "lora-3220669",
+    "destination": "loras/instagram_aesthetic_krea2.safetensors",
+    "bytes": 228588904,
+    "sha256": "9493c680a785a540d809bffffefbfd5375090e0e79f5e4c0ff25e1a81c0bce89",
+    "urls": [
+      "https://civitai.red/api/download/models/3220669?fileId=3102642"
+    ],
+    "identity_source": "https://civitai.red/api/v1/model-versions/3220669",
+    "manual_select": true,
+    "nodes": [
+      358
+    ],
+    "range_check": "206 bytes 1-1/228588904 payload 1"
+  },
+  {
+    "id": "lora-3151907",
+    "destination": "loras/krea-smartphone-photo-slider.safetensors",
+    "bytes": 28627768,
+    "sha256": "6468a57747ee8953036aedc28eba2034ad6355789151f4f85ef63260ed3fa2ce",
+    "urls": [
+      "https://civitai.red/api/download/models/3151907?fileId=3032561"
+    ],
+    "identity_source": "https://civitai.red/api/v1/model-versions/3151907",
+    "primary_token": "CIVITAI_TOKEN",
+    "manual_select": true,
+    "nodes": [
+      358
+    ],
+    "range_check": "HTTP Error 401: Unauthorized"
+  },
+  {
+    "id": "lora-3097834",
+    "destination": "loras/skindetails_krea2_loraholic.safetensors",
+    "bytes": 7203000,
+    "sha256": "9c8537c435fade7e2251c817d5d66512af0203a1496161a4d9e65af05874148b",
+    "urls": [
+      "https://civitai.red/api/download/models/3097834?fileId=2977474"
+    ],
+    "identity_source": "https://civitai.red/api/v1/model-versions/3097834",
+    "primary_token": "CIVITAI_TOKEN",
+    "manual_select": true,
+    "nodes": [
+      358
+    ],
+    "range_check": "HTTP Error 401: Unauthorized"
+  },
+  {
+    "id": "sam",
+    "destination": "sams/sam_vit_b_01ec64.pth",
+    "bytes": 375042383,
+    "sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+    "nodes": [
+      462
+    ],
+    "urls": [
+      "https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth",
+      "https://huggingface.co/segments-arnaud/sam_vit_b/resolve/f38484d6934e5d2b555b1685d22d676236455685/sam_vit_b_01ec64.pth"
+    ],
+    "required": true,
+    "range_check": "verified_byte_1"
+  },
+  {
+    "bytes": 5242467968,
+    "sha256": "54bd5144df0bbc25dd6ccadfcb826b521445a1b06ae5a42570bdd2974ca87094",
+    "urls": [
+      "https://huggingface.co/Comfy-Org/Krea-2/resolve/588feaf955b08b9ac4723eeb751752ab045dba71/text_encoders/qwen3vl_4b_fp8_scaled.safetensors"
+    ],
+    "identity_source": "https://huggingface.co/Comfy-Org/Krea-2/blob/588feaf955b08b9ac4723eeb751752ab045dba71/text_encoders/qwen3vl_4b_fp8_scaled.safetensors",
+    "range_check": "206 bytes 1-1/5242467968 payload 1",
+    "id": "clip",
+    "destination": "text_encoders/qwen3vl_4b_fp8_scaled.safetensors",
+    "nodes": [
+      365
+    ]
+  },
+  {
+    "bytes": 52026019,
+    "sha256": "717923c19b3f4bbf5250b728f1fa6b2cb72a33aed1d236ea9caf0e21ad943e5f",
+    "urls": [
+      "https://huggingface.co/Bingsu/adetailer/resolve/53cc19de382014514d9d4038601d261a7faa9b7b/face_yolov8m.pt"
+    ],
+    "identity_source": "https://huggingface.co/Bingsu/adetailer/blob/53cc19de382014514d9d4038601d261a7faa9b7b/face_yolov8m.pt",
+    "range_check": "206 bytes 1-1/52026019 payload 1",
+    "id": "face",
+    "destination": "ultralytics/bbox/face_yolov8m.pt",
+    "nodes": [
+      463
+    ]
+  },
+  {
+    "bytes": 20099337,
+    "sha256": "94d368b633614958f84f335b129fd85abd30200e8fbc575b859ba6762116222b",
+    "urls": [
+      "https://huggingface.co/timothy692/1x-ITF-SkinDiffDetail-Lite-v1/resolve/c5b4f4c21c62eb0819c9e3fd0f2ea15c343c3754/1x-ITF-SkinDiffDetail-Lite-v1.pth"
+    ],
+    "identity_source": "https://huggingface.co/timothy692/1x-ITF-SkinDiffDetail-Lite-v1/blob/c5b4f4c21c62eb0819c9e3fd0f2ea15c343c3754/1x-ITF-SkinDiffDetail-Lite-v1.pth",
+    "range_check": "206 bytes 1-1/20099337 payload 1",
+    "id": "skin",
+    "destination": "upscale_models/1x-ITF-SkinDiffDetail-Lite-v1.pth",
+    "nodes": [
+      366
+    ]
+  },
+  {
+    "bytes": 253806246,
+    "sha256": "a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f",
+    "urls": [
+      "https://huggingface.co/Comfy-Org/Krea-2/resolve/588feaf955b08b9ac4723eeb751752ab045dba71/vae/qwen_image_vae.safetensors"
+    ],
+    "identity_source": "https://huggingface.co/Comfy-Org/Krea-2/blob/588feaf955b08b9ac4723eeb751752ab045dba71/vae/qwen_image_vae.safetensors",
+    "range_check": "206 bytes 1-1/253806246 payload 1",
+    "id": "vae",
+    "destination": "vae/qwen_image_vae.safetensors",
+    "nodes": [
+      364
+    ]
+  }
+]
