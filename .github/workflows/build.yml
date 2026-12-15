@@ -1,0 +1,122 @@
+name: AreYouOkay image validation
+on:
+  workflow_dispatch:
+    inputs:
+      publish_candidate:
+        type: boolean
+        default: false
+        description: Publish to a private GHCR package after all checks pass
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  linux-amd64:
+    runs-on: ${{ vars.BUILD_RUNNER || 'ubuntu-latest' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Validate source and transfers
+        run: |
+          python scripts/validate_project.py
+          python scripts/test_release_gate.py
+          python -m pip install aiohttp numpy safetensors
+          python scripts/test_transfer.py
+      - uses: docker/setup-buildx-action@v3
+      - name: Export fresh browser evidence
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p outputs/build-logs
+          run="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$GITHUB_SHA"
+          docker buildx build --platform linux/amd64 --target evidence --progress plain \
+            --build-arg PREFLIGHT_RUN="$run" --output type=local,dest=outputs/evidence . \
+            2>&1 | tee outputs/build-logs/browser-evidence-build.log
+          cat outputs/evidence/result.json
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('outputs/build-logs/browser-evidence-build.log') != ''
+        with:
+          name: areyouokay-preflight-${{ github.run_attempt }}
+          path: |
+            outputs/build-logs/browser-evidence-build.log
+            outputs/evidence/status
+            outputs/evidence/result.json
+            outputs/evidence/*-diff.json
+            outputs/evidence/*-browser.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Build and smoke-test validated runtime
+        run: |
+          run="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$GITHUB_SHA"
+          python scripts/check_ci_result.py outputs/evidence "$run"
+          docker buildx build --platform linux/amd64 --load -t areyouokay:validation --build-arg PREFLIGHT_RUN="$run" .
+          docker run --rm --entrypoint /opt/venv/bin/python areyouokay:validation /usr/local/lib/areyouokay/require_runtime.py "$run"
+      - name: Publish private candidate if selected
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_candidate
+        env:
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASELINE_IMAGE: ${{ vars.BASELINE_IMAGE }}
+          DOCKERHUB_IMAGE: ${{ vars.DOCKERHUB_IMAGE }}
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/krea2-areyouokay"
+          run="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$GITHUB_SHA"
+          printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker buildx build --platform linux/amd64 --build-arg PREFLIGHT_RUN="$run"             --output type=image,push=true,compression=gzip,compression-level=9,force-compression=false             --metadata-file /tmp/areyouokay-metadata.json -t "$image:sha-$GITHUB_SHA" .
+          digest=$(jq -er '."containerimage.digest"' /tmp/areyouokay-metadata.json)
+          echo "$image@$digest" >> "$GITHUB_STEP_SUMMARY"
+          amd64_manifest() {
+            local ref="$1" output="$2" platform
+            docker buildx imagetools inspect --raw "$ref" > "$output"
+            if jq -e 'has("manifests")' "$output" >/dev/null; then
+              platform=$(jq -er '.manifests[] | select(.platform.os=="linux" and .platform.architecture=="amd64") | .digest' "$output")
+              docker buildx imagetools inspect --raw "${ref%@*}@$platform" > "$output"
+            fi
+          }
+          mkdir -p outputs/image-manifest
+          printf '%s\n' "$image@$digest" > outputs/image-manifest/image-reference.txt
+          amd64_manifest "$image@$digest" outputs/image-manifest/linux-amd64.json
+          jq -er '.layers | "AMD64 layers: \(length), compressed bytes: \(map(.size)|add), largest: \(map(.size)|max)"' outputs/image-manifest/linux-amd64.json >> "$GITHUB_STEP_SUMMARY"
+          if [[ -n "$BASELINE_IMAGE" ]]; then
+            if [[ "$BASELINE_IMAGE" != "$image"@sha256:* ]]; then
+              echo "Baseline must be a GHCR digest from this image repository." >&2
+              exit 1
+            fi
+            amd64_manifest "$BASELINE_IMAGE" /tmp/areyouokay-baseline.json
+            jq -nr --slurpfile current outputs/image-manifest/linux-amd64.json --slurpfile previous /tmp/areyouokay-baseline.json '
+              $previous[0].layers as $before |
+              $current[0].layers as $after |
+              [$after[] | . as $layer | select(any($before[]; .digest == $layer.digest))] as $shared |
+              "Previous compressed bytes: \($before | map(.size) | add); shared layers: \($shared|length); shared compressed bytes: \($shared | map(.size) | add // 0)"
+            ' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [[ -n "$DOCKERHUB_IMAGE" ]]; then
+            [[ "$DOCKERHUB_IMAGE" =~ ^[a-z0-9][a-z0-9_-]*/[a-z0-9][a-z0-9._-]*$ && -n "$DOCKERHUB_USERNAME" && -n "$DOCKERHUB_TOKEN" ]]
+            if ! command -v skopeo >/dev/null; then
+              sudo apt-get update
+              sudo apt-get install -y skopeo
+            fi
+            auth_dir=$(mktemp -d)
+            trap 'rm -f "$auth_dir/auth.json"; rmdir "$auth_dir"' EXIT
+            auth_file="$auth_dir/auth.json"
+            printf '%s' "$REGISTRY_TOKEN" | skopeo login --authfile "$auth_file" -u "$GITHUB_ACTOR" --password-stdin ghcr.io
+            printf '%s' "$DOCKERHUB_TOKEN" | skopeo login --authfile "$auth_file" -u "$DOCKERHUB_USERNAME" --password-stdin docker.io
+            mirror="docker.io/$DOCKERHUB_IMAGE"
+            skopeo copy --all --preserve-digests --retry-times 2 --authfile "$auth_file" "docker://$image@$digest" "docker://$mirror:sha-$GITHUB_SHA"
+            observed=$(skopeo inspect --raw --authfile "$auth_file" "docker://$mirror:sha-$GITHUB_SHA" | sha256sum)
+            [[ "sha256:${observed%% *}" == "$digest" ]]
+            printf 'Verified mirror: %s@%s\n' "$mirror" "$digest" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload published image manifest
+        if: always() && hashFiles('outputs/image-manifest/linux-amd64.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: areyouokay-published-image-${{ github.sha }}
+          path: outputs/image-manifest
+          if-no-files-found: error
