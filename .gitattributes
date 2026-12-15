@@ -1,0 +1,4 @@
+workflows/Original.json -text
+*.py text eol=lf
+*.yml text eol=lf
+Dockerfile text eol=lf
